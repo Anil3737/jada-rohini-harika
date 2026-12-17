@@ -13,7 +13,7 @@ export const profileData = {
     summary:
         "Motivated B.Tech student specializing in Artificial Intelligence and Data Science with strong knowledge in Python, Java, Machine Learning, Data Analysis, and Database Management Systems. Passionate about developing AI-based solutions, solving real-world problems, and continuously learning emerging technologies.",
     email: "jadarohiniharika2509@gmail.com",
-    phone: "+91 7013046668",
+    phone: "+91 9876543210",
     location: "Guntur & Martur, Andhra Pradesh, India",
     linkedin: "https://www.linkedin.com/in/rohini-harika-077888368",
     highlights: [
