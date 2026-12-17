@@ -1,171 +1,215 @@
-import { Code2, BrainCircuit, Database, Laptop, Terminal, Layers } from 'lucide-react';
+import { Code2, BrainCircuit, Database, Globe, Wrench, Cpu } from 'lucide-react';
+
+export const profileData = {
+    name: "Jada Rohini Harika",
+    shortName: "Rohini Harika",
+    brand: "Rohini.ai",
+    roleTitles: [
+        "B.Tech AI & Data Science Student",
+        "Python & Java Programmer",
+        "Machine Learning Enthusiast",
+        "Computer Vision & IoT Builder",
+    ],
+    summary:
+        "Motivated B.Tech student specializing in Artificial Intelligence and Data Science with strong knowledge in Python, Java, Machine Learning, Data Analysis, and Database Management Systems. Passionate about developing AI-based solutions, solving real-world problems, and continuously learning emerging technologies.",
+    email: "jadarohiniharika2509@gmail.com",
+    phone: "+91 7013046668",
+    location: "Guntur & Martur, Andhra Pradesh, India",
+    linkedin: "https://www.linkedin.com/in/rohini-harika-077888368",
+    highlights: [
+        { label: "B.Tech CGPA", value: "8.6" },
+        { label: "NPTEL Java (Gold)", value: "93%" },
+        { label: "Virtual Internships", value: "2" },
+        { label: "Core AI/ML Projects", value: "2" },
+    ],
+    strengths: [
+        "Quick Learner",
+        "Self-Motivated",
+        "Good Communication Skills",
+        "Problem Solving",
+        "Team Leadership",
+    ],
+    interests: [
+        "Listening to Music",
+        "Dancing",
+        "Drawing",
+        "Reading Story Books",
+        "Playing Games",
+    ],
+};
 
 export const skillsData = [
     {
-        title: "Programming",
-        icon: <Code2 size={24} />,
+        title: "Programming Languages",
+        icon: <Code2 size={22} />,
+        accent: "from-indigo-500 to-cyan-400",
         skills: [
-            { name: "Python", level: 90 },
-            { name: "JavaScript / TypeScript", level: 85 },
-            { name: "SQL", level: 80 },
-            { name: "C++", level: 70 }
-        ]
+            { name: "Python", level: "Core" },
+            { name: "Java (NPTEL Gold 93%)", level: "Certified" },
+            { name: "C Programming", level: "Core" },
+        ],
     },
     {
         title: "AI & Machine Learning",
-        icon: <BrainCircuit size={24} />,
+        icon: <BrainCircuit size={22} />,
+        accent: "from-emerald-500 to-teal-400",
         skills: [
-            { name: "TensorFlow & Keras", level: 85 },
-            { name: "PyTorch", level: 80 },
-            { name: "Scikit-Learn", level: 90 },
-            { name: "NLP (Transformers)", level: 75 },
-            { name: "Computer Vision (OpenCV)", level: 80 }
-        ]
+            { name: "Machine Learning", level: "Applied" },
+            { name: "Computer Vision", level: "Applied" },
+            { name: "Data Analysis", level: "Applied" },
+        ],
     },
     {
-        title: "Web Development",
-        icon: <Laptop size={24} />,
+        title: "Web & Databases",
+        icon: <Database size={22} />,
+        accent: "from-cyan-500 to-blue-500",
         skills: [
-            { name: "React JS", level: 85 },
-            { name: "Node.js & Express", level: 75 },
-            { name: "Tailwind CSS", level: 90 },
-            { name: "REST APIs", level: 85 }
-        ]
+            { name: "HTML", level: "Web Tech" },
+            { name: "DBMS", level: "Database" },
+            { name: "MySQL", level: "Database" },
+        ],
     },
     {
-        title: "Tools & Technologies",
-        icon: <Terminal size={24} />,
+        title: "Tools & Core Concepts",
+        icon: <Wrench size={22} />,
+        accent: "from-violet-500 to-indigo-500",
         skills: [
-            { name: "Git & GitHub", level: 90 },
-            { name: "Docker", level: 70 },
-            { name: "Linux / Unix", level: 80 },
-            { name: "Jupyter Notebooks", level: 95 }
-        ]
-    }
+            { name: "MS Office & Excel", level: "Productivity" },
+            { name: "AI Tools", level: "Productivity" },
+            { name: "Artificial Intelligence", level: "Concept" },
+            { name: "IoT Concepts", level: "Concept" },
+            { name: "Problem Solving", level: "Core" },
+        ],
+    },
 ];
 
-export const experienceData = [
+export const focusAreas = [
     {
-        role: "Machine Learning Intern",
-        company: "TechNova AI Solutions",
-        duration: "June 2025 - Present",
-        description: "Developing robust NLP models for sentiment analysis and automating data pipelines using Python and TensorFlow. Improved model accuracy by 15%.",
-        technologies: ["Python", "TensorFlow", "NLP", "Pandas"]
+        title: "Machine Learning & AI",
+        description:
+            "Designing predictive classification pipelines and intelligent models for real-world problem solving.",
+        icon: <BrainCircuit size={22} className="text-primary" />,
     },
     {
-        role: "Full Stack Developer Intern",
-        company: "WebCraft Agency",
-        duration: "Jan 2025 - May 2025",
-        description: "Built scalable web applications using React and Node.js. Integrated third-party APIs and optimized frontend performance by 30%.",
-        technologies: ["React", "Node.js", "Express", "MongoDB"]
+        title: "Computer Vision & IoT",
+        description:
+            "Combining visual recognition models with smart IoT concepts for automated sorting and edge workflows.",
+        icon: <Cpu size={22} className="text-secondary" />,
     },
     {
-        role: "Data Science Researcher",
-        company: "University AI Lab",
-        duration: "Aug 2024 - Dec 2024",
-        description: "Conducted research on computer vision algorithms for medical image processing. Published findings in the university journal.",
-        technologies: ["PyTorch", "OpenCV", "Scikit Image"]
-    }
+        title: "Data & Database Systems",
+        description:
+            "Structuring relational data, performing exploratory data analysis, and working with DBMS & MySQL.",
+        icon: <Database size={22} className="text-accent" />,
+    },
+    {
+        title: "Web & Automation",
+        description:
+            "Applying cloud fundamentals, RPA workflow optimization, and clean web interfaces to deliver solutions.",
+        icon: <Globe size={22} className="text-primary" />,
+    },
 ];
 
 export const projectsData = [
     {
         id: 1,
-        title: "AI Intelligent Chatbot",
-        category: "AI/ML",
-        description: "A contextual chatbot powered by custom-trained transformer models. capable of handling customer service queries with 90% accuracy.",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2000&auto=format&fit=crop",
-        technologies: ["Python", "PyTorch", "Hugging Face", "React"],
-        github: "https://github.com",
-        demo: "https://demo.com"
+        title: "Phishing Website Detection Using Machine Learning Technologies",
+        category: "Machine Learning",
+        role: "Project Team Lead",
+        description:
+            "Led the end-to-end development of a machine learning system to classify and detect malicious phishing websites from URL and behavioral features.",
+        highlights: [
+            "Led the project by planning tasks, coordinating the team, monitoring progress, and resolving issues to ensure timely completion.",
+            "Contributed to data preprocessing, model testing, and project presentations during technical reviews.",
+        ],
+        technologies: ["Python", "Machine Learning", "Data Preprocessing", "Model Testing"],
+        accent: "from-indigo-500/20 via-cyan-500/15 to-emerald-500/20",
     },
     {
         id: 2,
-        title: "Real-time Face Recognition System",
-        category: "Computer Vision",
-        description: "High-speed facial recognition system using OpenCV and deep learning, deployed at the edge with an optimized inference pipeline.",
-        image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=2000&auto=format&fit=crop",
-        technologies: ["OpenCV", "TensorFlow", "Flask", "Docker"],
-        github: "https://github.com",
-        demo: "https://demo.com"
+        title: "AI-Based Smart Waste Sorting System",
+        category: "Computer Vision & IoT",
+        role: "Team Lead & Core Member",
+        description:
+            "Developed an AI-powered smart waste segregation system combining Machine Learning, Computer Vision, and IoT concepts to classify recyclable and non-recyclable waste.",
+        highlights: [
+            "Contributed to project research, implementation, team coordination, and system testing.",
+            "Prepared technical project documentation and review presentations.",
+            "Applied Python, Machine Learning, Computer Vision, and IoT concepts.",
+        ],
+        technologies: ["Python", "Machine Learning", "Computer Vision", "IoT Concepts"],
+        accent: "from-emerald-500/20 via-teal-500/15 to-cyan-500/20",
+    },
+];
+
+export const experienceData = [
+    {
+        role: "RPA Developer Virtual Internship",
+        company: "Virtual Internship Program",
+        duration: "Apr 2025 – Jun 2025",
+        points: [
+            "Learned Robotic Process Automation concepts and bot lifecycle fundamentals.",
+            "Developed practical knowledge of workflow automation and business process optimization.",
+        ],
+        technologies: ["RPA", "Workflow Automation", "Process Optimization"],
     },
     {
-        id: 3,
-        title: "AlgoTrader: Stock Price Predictor",
-        category: "Data Science",
-        description: "Time-series forecasting model using LSTM networks to predict short-term stock price movements based on historical data and news sentiment.",
-        image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2000&auto=format&fit=crop",
-        technologies: ["Python", "Keras", "Pandas", "yfinance API"],
-        github: "https://github.com",
-        demo: "https://demo.com"
+        role: "Cloud Computing Virtual Internship",
+        company: "Virtual Internship Program",
+        duration: "Jan 2025 – Mar 2025",
+        points: [
+            "Learned cloud computing fundamentals, service models, and deployment models.",
+            "Worked with core cloud service concepts and virtualization architectures.",
+        ],
+        technologies: ["Cloud Computing", "Virtualization", "Deployment Models"],
+    },
+];
+
+export const educationData = [
+    {
+        degree: "B.Tech in Artificial Intelligence & Data Science",
+        institution: "Malineni Lakshmaiah Women’s Engineering College, Guntur",
+        duration: "2023 – 2027 (Present)",
+        score: "CGPA: 8.6",
     },
     {
-        id: 4,
-        title: "Smart Resume Screener",
-        category: "NLP",
-        description: "Automated ATS tool that uses natural language processing to rank resumes against job descriptions, reducing screening time by 70%.",
-        image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2000&auto=format&fit=crop",
-        technologies: ["Spacy", "NLTK", "Scikit-Learn", "FastAPI"],
-        github: "https://github.com",
-        demo: "https://demo.com"
+        degree: "Intermediate (12th)",
+        institution: "Royal Junior College, Martur",
+        duration: "2021 – 2023",
+        score: "CGPA: 8.3",
     },
     {
-        id: 5,
-        title: "Portfolio Web App",
-        category: "Web Dev",
-        description: "A FAANG-level developer portfolio featuring 3D animations, custom particle backgrounds, and dynamic project filtering.",
-        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2000&auto=format&fit=crop",
-        technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-        github: "https://github.com",
-        demo: "https://demo.com"
+        degree: "SSC (10th)",
+        institution: "Royal High School, Martur",
+        duration: "2020 – 2021",
+        score: "CGPA: 10",
     },
-    {
-        id: 6,
-        title: "DeepFake Detection",
-        category: "Computer Vision",
-        description: "Convolutional neural network architecture designed to detect manipulated media and deepfakes with a high degree of reliability.",
-        image: "https://images.unsplash.com/photo-1633536856000-dcbd99c084ac?q=80&w=2000&auto=format&fit=crop",
-        technologies: ["PyTorch", "ResNet", "Albumentations"],
-        github: "https://github.com",
-        demo: "https://demo.com"
-    }
 ];
 
 export const certificationsData = [
     {
-        title: "Deep Learning Specialization",
-        issuer: "Coursera / deeplearning.ai",
-        date: "2024",
-        link: "#"
+        title: "NPTEL – Programming in Java",
+        issuer: "NPTEL (Elite • Gold Medal, Score: 93%)",
+        date: "Jan – Apr 2026",
     },
     {
-        title: "TensorFlow Developer Certificate",
-        issuer: "Google",
-        date: "2025",
-        link: "#"
+        title: "Entrepreneurship-Cum-Skill Development Programme (E-SDP) in Data Science & Entrepreneurship Development",
+        issuer: "E-SDP Certification Program",
+        date: "Mar 2026",
     },
-    {
-        title: "AWS Certified Machine Learning",
-        issuer: "Amazon Web Services",
-        date: "2025",
-        link: "#"
-    }
 ];
 
 export const achievementsData = [
     {
-        title: "1st Place - Global AI Hackathon",
-        description: "Built an accessibility tool using computer vision that translates sign language in real-time.",
-        date: "Nov 2025"
+        title: "First Prize — Kolatam and Drums Competition",
+        description:
+            "Won First Prize in the Kolatam and Drums cultural competition and received a cash prize of Rs. 2,000.",
+        badge: "1st Prize",
     },
     {
-        title: "Kaggle Competitions Master",
-        description: "Ranked in the top 1% for the 'Computer Vision Object Detection' competition.",
-        date: "Aug 2025"
+        title: "Technical E-Quiz & PowerPoint Presentation",
+        description:
+            "Participated in Technical E-Quiz and PowerPoint Presentation competitions, showcasing technical communication and analytical skills.",
+        badge: "Participation",
     },
-    {
-        title: "Open Source Contributor",
-        description: "Contributed core functionality to the Hugging Face Transformers library.",
-        date: "Ongoing"
-    }
 ];

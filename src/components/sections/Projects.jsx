@@ -1,129 +1,121 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink, Filter } from 'lucide-react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { ShieldCheck, Recycle, CheckCircle2, Layers } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import { projectsData } from '../../utils/constants';
 
-const categories = ["All", "AI/ML", "Computer Vision", "NLP", "Data Science", "Web Dev"];
+const categories = ["All", "Machine Learning", "Computer Vision & IoT"];
 
 export default function Projects() {
     const [filter, setFilter] = useState("All");
 
-    const filteredProjects = filter === "All"
-        ? projectsData
-        : projectsData.filter(project => project.category === filter);
+    const filteredProjects =
+        filter === "All"
+            ? projectsData
+            : projectsData.filter((project) => project.category === filter);
 
     return (
         <section id="projects" className="py-20 relative z-10 w-full">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <SectionHeading title="Featured Projects" subtitle="Applied AI & ML" />
 
-                <SectionHeading title="Featured Work" subtitle="Projects" />
-
-                {/* Filter Toolbar */}
-                <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-                    <div className="flex items-center space-x-2 text-foreground/60 px-4">
-                        <Filter size={18} />
-                        <span className="text-sm font-medium uppercase tracking-wider">Filter:</span>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-2">
-                        {categories.map((cat) => (
-                            <button
-                                key={cat}
-                                onClick={() => setFilter(cat)}
-                                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${filter === cat
-                                        ? 'bg-primary text-white shadow-lg shadow-primary/30 scale-105'
-                                        : 'glass text-foreground/80 hover:bg-white/10 hover:text-primary'
-                                    }`}
-                            >
-                                {cat}
-                            </button>
-                        ))}
-                    </div>
+                {/* Filter Bar */}
+                <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground/60 mr-2">
+                        <Layers size={15} />
+                        Filter:
+                    </span>
+                    {categories.map((cat) => (
+                        <button
+                            key={cat}
+                            onClick={() => setFilter(cat)}
+                            className={`px-5 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                                filter === cat
+                                    ? 'bg-gradient-to-r from-primary to-accent text-white shadow-lg shadow-primary/25'
+                                    : 'glass text-foreground/80 hover:border-primary/40 hover:text-primary'
+                            }`}
+                        >
+                            {cat}
+                        </button>
+                    ))}
                 </div>
 
                 {/* Projects Grid */}
-                <motion.div
-                    layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                >
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <AnimatePresence mode="popLayout">
                         {filteredProjects.map((project) => (
-                            <motion.div
+                            <Motion.article
                                 key={project.id}
                                 layout
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.4 }}
-                                className="group relative rounded-2xl overflow-hidden glass border border-white/10 hover:border-primary/50 transition-all duration-500"
+                                initial={{ opacity: 0, y: 18 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.96 }}
+                                transition={{ duration: 0.35 }}
+                                className="glass rounded-3xl overflow-hidden hover:border-primary/40 transition-all flex flex-col"
                             >
-                                {/* Project Image */}
-                                <div className="relative aspect-video overflow-hidden">
-                                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity" />
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                                        loading="lazy"
-                                    />
-                                    {/* Overlay Category Tag */}
-                                    <div className="absolute top-4 left-4 z-20">
-                                        <span className="px-3 py-1 text-xs font-semibold rounded-full bg-primary/90 text-white backdrop-blur-md">
-                                            {project.category}
-                                        </span>
+                                {/* Visual Header Banner */}
+                                <div className={`relative p-6 sm:p-7 bg-gradient-to-br ${project.accent} border-b border-border`}>
+                                    <div className="flex items-start justify-between gap-4">
+                                        <div className="p-3 rounded-2xl glass text-primary">
+                                            {project.id === 1 ? (
+                                                <ShieldCheck size={28} />
+                                            ) : (
+                                                <Recycle size={28} className="text-secondary" />
+                                            )}
+                                        </div>
+                                        <div className="flex flex-wrap gap-2 justify-end">
+                                            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-primary/15 text-primary border border-primary/25">
+                                                {project.category}
+                                            </span>
+                                            <span className="px-3 py-1 text-xs font-semibold rounded-full bg-secondary/15 text-secondary border border-secondary/25">
+                                                {project.role}
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
 
-                                {/* Project Details */}
-                                <div className="p-6 relative z-20">
-                                    <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                                    <h3 className="text-xl sm:text-2xl font-bold text-foreground mt-5 leading-snug">
                                         {project.title}
                                     </h3>
-                                    <p className="text-foreground/70 text-sm mb-6 line-clamp-3">
-                                        {project.description}
-                                    </p>
+                                </div>
 
-                                    {/* Tech Stack */}
-                                    <div className="flex flex-wrap gap-2 mb-6">
-                                        {project.technologies.slice(0, 4).map((tech, index) => (
-                                            <span key={index} className="text-xs font-medium px-2 py-1 rounded-md bg-white/5 text-secondary border border-secondary/20">
+                                {/* Project Content */}
+                                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                                    <div className="space-y-4">
+                                        <p className="text-foreground/75 text-sm sm:text-base leading-relaxed">
+                                            {project.description}
+                                        </p>
+
+                                        <ul className="space-y-2.5">
+                                            {project.highlights.map((point, idx) => (
+                                                <li
+                                                    key={idx}
+                                                    className="flex items-start gap-2.5 text-sm text-foreground/80"
+                                                >
+                                                    <CheckCircle2
+                                                        size={16}
+                                                        className="text-secondary shrink-0 mt-0.5"
+                                                    />
+                                                    <span>{point}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="pt-4 border-t border-border flex flex-wrap gap-2">
+                                        {project.technologies.map((tech) => (
+                                            <span
+                                                key={tech}
+                                                className="text-xs font-mono font-medium px-3 py-1 rounded-lg bg-primary/10 text-primary border border-primary/20"
+                                            >
                                                 {tech}
                                             </span>
                                         ))}
-                                        {project.technologies.length > 4 && (
-                                            <span className="text-xs font-medium px-2 py-1 rounded-md bg-white/5 text-foreground/50">
-                                                +{project.technologies.length - 4}
-                                            </span>
-                                        )}
-                                    </div>
-
-                                    {/* Action Links */}
-                                    <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                                        <a
-                                            href={project.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center space-x-2 text-foreground/80 hover:text-primary transition-colors text-sm font-medium"
-                                        >
-                                            <Github size={18} />
-                                            <span>Code</span>
-                                        </a>
-                                        <a
-                                            href={project.demo}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center space-x-2 text-foreground/80 hover:text-secondary transition-colors text-sm font-medium"
-                                        >
-                                            <ExternalLink size={18} />
-                                            <span>Live Demo</span>
-                                        </a>
                                     </div>
                                 </div>
-                            </motion.div>
+                            </Motion.article>
                         ))}
                     </AnimatePresence>
-                </motion.div>
-
+                </div>
             </div>
         </section>
     );

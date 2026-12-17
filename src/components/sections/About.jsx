@@ -1,100 +1,95 @@
-import { motion } from 'framer-motion';
-import { Code2, BrainCircuit, Database, Globe } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
+import { CheckCircle2, Heart, Sparkles } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
-
-const interests = [
-    {
-        title: "Machine Learning",
-        description: "Building predictive models, natural language processing, and computer vision applications.",
-        icon: <BrainCircuit size={24} className="text-primary" />
-    },
-    {
-        title: "Full Stack Development",
-        description: "Developing responsive and user-centric web applications using modern frameworks.",
-        icon: <Globe size={24} className="text-secondary" />
-    },
-    {
-        title: "Data Architecture",
-        description: "Designing efficient data pipelines and managing complex database systems.",
-        icon: <Database size={24} className="text-primary" />
-    },
-    {
-        title: "Algorithm Design",
-        description: "Solving complex problems with optimized algorithms and data structures.",
-        icon: <Code2 size={24} className="text-secondary" />
-    }
-];
+import { focusAreas, profileData } from '../../utils/constants';
 
 export default function About() {
     return (
-        <section id="about" className="py-20 relative z-10 w-full overflow-hidden">
+        <section id="about" className="py-20 relative z-10 w-full">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <SectionHeading title="About Me" subtitle="Profile & Strengths" />
 
-                <SectionHeading title="About Me" subtitle="My Journey" />
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-                    {/* Text Content */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    {/* Summary + Strengths & Interests */}
+                    <Motion.div
+                        initial={{ opacity: 0, x: -24 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="space-y-6"
+                        transition={{ duration: 0.6 }}
+                        className="lg:col-span-6 space-y-6"
                     >
-                        <h3 className="text-2xl font-semibold text-foreground">
-                            Passionate about the intersection of <span className="text-primary">Data</span> and <span className="text-secondary">Design</span>.
-                        </h3>
-
-                        <p className="text-foreground/70 leading-relaxed text-lg text-justify">
-                            I am a Final Year Artificial Intelligence & Machine Learning student with a deep passion for
-                            building intelligent systems that solve real-world problems. My journey started with a fascination
-                            for how data can be transformed into actionable insights, which quickly expanded into full-stack development
-                            to bring these AI models to life on the web.
-                        </p>
-
-                        <p className="text-foreground/70 leading-relaxed text-lg text-justify">
-                            Whether it's training a deep neural network, designing a sleek user interface, or optimizing
-                            backend architectures, I thrive on the challenges of comprehensive software engineering. I aim to write clean,
-                            scalable code and craft intuitive experiences that empower users.
-                        </p>
-
-                        <div className="pt-6">
-                            <a
-                                href="#contact"
-                                className="inline-flex items-center space-x-2 text-primary font-medium hover:text-primary/80 transition-colors border-b border-primary/30 pb-1 hover:border-primary"
-                            >
-                                <span>Let's collaborate</span>
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                </svg>
-                            </a>
+                        <div className="glass rounded-3xl p-7 space-y-5">
+                            <h3 className="text-2xl font-bold text-foreground">
+                                Turning <span className="text-primary">AI & Data Science</span> into{' '}
+                                <span className="text-secondary">Practical Solutions</span>.
+                            </h3>
+                            <p className="text-foreground/75 leading-relaxed">
+                                {profileData.summary}
+                            </p>
+                            <p className="text-foreground/75 leading-relaxed">
+                                Currently pursuing my B.Tech in Artificial Intelligence & Data Science at Malineni Lakshmaiah Women&apos;s Engineering College, Guntur, I combine strong programming fundamentals in Python, Java, and C with hands-on virtual internships in Cloud Computing and Robotic Process Automation.
+                            </p>
                         </div>
-                    </motion.div>
 
-                    {/* Interests Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        {interests.map((interest, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 30 }}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div className="glass rounded-2xl p-6 space-y-3">
+                                <div className="flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider">
+                                    <Sparkles size={16} />
+                                    <span>Key Strengths</span>
+                                </div>
+                                <ul className="space-y-2">
+                                    {profileData.strengths.map((item) => (
+                                        <li key={item} className="flex items-center gap-2 text-sm text-foreground/80">
+                                            <CheckCircle2 size={15} className="text-secondary shrink-0" />
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className="glass rounded-2xl p-6 space-y-3">
+                                <div className="flex items-center gap-2 text-secondary font-semibold text-sm uppercase tracking-wider">
+                                    <Heart size={16} />
+                                    <span>Interests</span>
+                                </div>
+                                <div className="flex flex-wrap gap-2">
+                                    {profileData.interests.map((interest) => (
+                                        <span
+                                            key={interest}
+                                            className="px-3 py-1.5 rounded-xl text-xs font-medium bg-primary/10 text-foreground/85 border border-primary/15"
+                                        >
+                                            {interest}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </Motion.div>
+
+                    {/* Focus Areas */}
+                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        {focusAreas.map((area, index) => (
+                            <Motion.div
+                                key={area.title}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                whileHover={{ y: -5 }}
-                                className="glass p-6 rounded-2xl hover:border-primary/50 transition-all group"
+                                transition={{ duration: 0.45, delay: index * 0.08 }}
+                                whileHover={{ y: -4 }}
+                                className="glass p-6 rounded-3xl hover:border-primary/40 transition-all group"
                             >
-                                <div className="w-12 h-12 rounded-lg bg-white/5 dark:bg-black/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                    {interest.icon}
+                                <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                    {area.icon}
                                 </div>
-                                <h4 className="text-xl font-semibold mb-2 text-foreground">{interest.title}</h4>
-                                <p className="text-sm text-foreground/60 leading-relaxed">
-                                    {interest.description}
+                                <h4 className="text-lg font-bold mb-2 text-foreground">
+                                    {area.title}
+                                </h4>
+                                <p className="text-sm text-foreground/70 leading-relaxed">
+                                    {area.description}
                                 </p>
-                            </motion.div>
+                            </Motion.div>
                         ))}
                     </div>
-
                 </div>
             </div>
         </section>

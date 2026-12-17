@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, Github, Linkedin, Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Menu, X, Moon, Sun, Linkedin, Mail } from 'lucide-react';
+import { profileData } from '../../utils/constants';
 
 const navLinks = [
     { name: 'Home', href: '#home' },
@@ -8,6 +8,7 @@ const navLinks = [
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
+    { name: 'Credentials', href: '#certifications' },
     { name: 'Contact', href: '#contact' },
 ];
 
@@ -16,10 +17,7 @@ export default function Navbar({ darkMode, toggleTheme }) {
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-
+        const handleScroll = () => setScrolled(window.scrollY > 30);
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -35,91 +33,116 @@ export default function Navbar({ darkMode, toggleTheme }) {
 
     return (
         <nav
-            className={`fixed top-0 w-full z-50 transition-all duration-300 pointer-events-auto ${scrolled ? 'glass py-4 shadow-lg' : 'bg-transparent py-6'
-                }`}
+            className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+                scrolled ? 'glass py-3.5 shadow-lg' : 'bg-transparent py-5'
+            }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center">
-                    {/* Logo */}
-                    <div className="flex-shrink-0 flex items-center">
-                        <Link to="/" className="text-2xl font-poppins font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
-                            Rohini<span className="text-primary">.dev</span>
-                        </Link>
-                    </div>
+                    <a
+                        href="#home"
+                        onClick={(e) => scrollToSection(e, '#home')}
+                        className="flex items-center gap-2.5 group"
+                    >
+                        <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary via-accent to-secondary flex items-center justify-center text-white font-bold text-sm shadow-md shadow-primary/25 group-hover:scale-105 transition-transform">
+                            JR
+                        </span>
+                        <span className="text-xl font-bold tracking-tight gradient-text">
+                            {profileData.brand}
+                        </span>
+                    </a>
 
                     {/* Desktop Menu */}
-                    <div className="hidden md:flex items-center space-x-8">
-                        <div className="flex space-x-6">
+                    <div className="hidden lg:flex items-center gap-7">
+                        <div className="flex items-center gap-6">
                             {navLinks.map((link) => (
                                 <a
                                     key={link.name}
                                     href={link.href}
                                     onClick={(e) => scrollToSection(e, link.href)}
-                                    className="text-foreground hover:text-primary transition-colors text-sm font-medium"
+                                    className="text-foreground/80 hover:text-primary transition-colors text-sm font-medium"
                                 >
                                     {link.name}
                                 </a>
                             ))}
                         </div>
 
-                        {/* Theme Toggle & Social Row */}
-                        <div className="flex items-center space-x-4 ml-4 pl-4 border-l border-foreground/20">
+                        <div className="flex items-center gap-2.5 pl-5 border-l border-border">
                             <button
                                 onClick={toggleTheme}
-                                className="p-2 rounded-full hover:bg-foreground/10 transition-colors text-foreground"
+                                className="p-2 rounded-xl glass hover:border-primary/40 transition-colors text-foreground cursor-pointer"
                                 aria-label="Toggle Theme"
                             >
-                                {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+                                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
                             </button>
-                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
-                                <Github size={20} />
+                            <a
+                                href={profileData.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                                className="p-2 rounded-xl glass hover:text-primary hover:border-primary/40 transition-colors text-foreground"
+                            >
+                                <Linkedin size={18} />
                             </a>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
-                                <Linkedin size={20} />
+                            <a
+                                href={`mailto:${profileData.email}`}
+                                aria-label="Email"
+                                className="p-2 rounded-xl glass hover:text-secondary hover:border-secondary/40 transition-colors text-foreground"
+                            >
+                                <Mail size={18} />
                             </a>
                         </div>
                     </div>
 
-                    {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center space-x-4">
+                    {/* Mobile Actions */}
+                    <div className="lg:hidden flex items-center gap-2">
                         <button
                             onClick={toggleTheme}
-                            className="p-2 rounded-full hover:bg-foreground/10 transition-colors text-foreground"
+                            className="p-2 rounded-xl glass text-foreground cursor-pointer"
+                            aria-label="Toggle Theme"
                         >
-                            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+                            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
                         </button>
                         <button
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="text-foreground hover:text-primary transition-colors p-2"
+                            onClick={() => setIsOpen((prev) => !prev)}
+                            className="p-2 rounded-xl glass text-foreground cursor-pointer"
+                            aria-label="Toggle Menu"
                         >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
+                            {isOpen ? <X size={20} /> : <Menu size={20} />}
                         </button>
                     </div>
                 </div>
             </div>
 
-            {/* Mobile Menu Dropdown */}
+            {/* Mobile Dropdown */}
             {isOpen && (
-                <div className="md:hidden glass absolute top-full left-0 w-full border-t border-foreground/10 py-4 px-4 flex flex-col space-y-4 shadow-xl">
+                <div className="lg:hidden glass mx-4 mt-3 rounded-2xl p-4 flex flex-col gap-2 shadow-2xl">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
                             onClick={(e) => scrollToSection(e, link.href)}
-                            className="block text-foreground hover:text-primary font-medium text-lg py-2"
+                            className="px-3 py-2.5 rounded-xl text-foreground/90 hover:bg-primary/10 hover:text-primary font-medium text-sm transition-colors"
                         >
                             {link.name}
                         </a>
                     ))}
-                    <div className="flex space-x-6 pt-4 border-t border-foreground/10">
-                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
-                            <Github size={24} />
+                    <div className="flex items-center gap-3 pt-3 mt-1 border-t border-border px-2">
+                        <a
+                            href={profileData.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg glass hover:text-primary"
+                        >
+                            <Linkedin size={15} />
+                            <span>LinkedIn</span>
                         </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
-                            <Linkedin size={24} />
-                        </a>
-                        <a href="mailto:contact@example.com" className="text-foreground hover:text-primary transition-colors">
-                            <Mail size={24} />
+                        <a
+                            href={`mailto:${profileData.email}`}
+                            className="inline-flex items-center gap-2 text-xs font-medium px-3 py-2 rounded-lg glass hover:text-secondary"
+                        >
+                            <Mail size={15} />
+                            <span>Email</span>
                         </a>
                     </div>
                 </div>

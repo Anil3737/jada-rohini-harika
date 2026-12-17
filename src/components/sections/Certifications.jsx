@@ -1,90 +1,82 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Award, Trophy } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import { certificationsData, achievementsData } from '../../utils/constants';
 
 export default function Certifications() {
     return (
-        <section id="certifications" className="py-20 relative z-10 w-full overflow-hidden">
+        <section id="certifications" className="py-20 relative z-10 w-full">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <SectionHeading title="Certifications & Achievements" subtitle="Credentials" />
 
-                <SectionHeading title="Recognition" subtitle="Credentials" />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    {/* Certifications */}
+                    <div className="space-y-5">
+                        <div className="flex items-center gap-3 mb-2">
+                            <span className="p-2.5 glass rounded-xl text-primary">
+                                <Award size={22} />
+                            </span>
+                            <h3 className="text-2xl font-bold text-foreground">Certifications</h3>
+                        </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-
-                    {/* Certifications Block */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <h3 className="text-2xl font-bold mb-8 flex items-center space-x-3 text-foreground">
-                            <span className="p-3 glass rounded-xl text-primary"><Award size={24} /></span>
-                            <span>Certifications</span>
-                        </h3>
-
-                        <div className="space-y-6">
+                        <div className="space-y-4">
                             {certificationsData.map((cert, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 20 }}
+                                <Motion.div
+                                    key={cert.title}
+                                    initial={{ opacity: 0, y: 16 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    whileHover={{ scale: 1.02 }}
-                                    className="glass p-6 rounded-2xl border border-white/10 hover:border-primary/50 transition-all flex justify-between items-center group cursor-pointer"
+                                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                                    className="glass p-6 rounded-3xl hover:border-primary/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                                 >
-                                    <div>
-                                        <h4 className="font-semibold text-lg text-foreground group-hover:text-primary transition-colors">{cert.title}</h4>
-                                        <p className="text-sm text-foreground/60 mt-1">{cert.issuer}</p>
+                                    <div className="space-y-1">
+                                        <h4 className="font-bold text-base sm:text-lg text-foreground">
+                                            {cert.title}
+                                        </h4>
+                                        <p className="text-sm text-foreground/70">{cert.issuer}</p>
                                     </div>
-                                    <div className="text-right">
-                                        <span className="px-3 py-1 text-xs font-medium rounded-full bg-secondary/10 text-secondary border border-secondary/20">
-                                            {cert.date}
-                                        </span>
-                                    </div>
-                                </motion.div>
+                                    <span className="self-start sm:self-center shrink-0 px-3.5 py-1 text-xs font-semibold rounded-full bg-primary/10 text-primary border border-primary/20">
+                                        {cert.date}
+                                    </span>
+                                </Motion.div>
                             ))}
                         </div>
-                    </motion.div>
+                    </div>
 
-                    {/* Achievements Block */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <h3 className="text-2xl font-bold mb-8 flex items-center space-x-3 text-foreground">
-                            <span className="p-3 glass rounded-xl text-secondary"><Trophy size={24} /></span>
-                            <span>Achievements</span>
-                        </h3>
+                    {/* Achievements */}
+                    <div className="space-y-5">
+                        <div className="flex items-center gap-3 mb-2">
+                            <span className="p-2.5 glass rounded-xl text-secondary">
+                                <Trophy size={22} />
+                            </span>
+                            <h3 className="text-2xl font-bold text-foreground">Achievements</h3>
+                        </div>
 
-                        <div className="space-y-6">
+                        <div className="space-y-4">
                             {achievementsData.map((achievement, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 20 }}
+                                <Motion.div
+                                    key={achievement.title}
+                                    initial={{ opacity: 0, y: 16 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    className="glass p-6 rounded-2xl border border-white/10 hover:border-secondary/50 transition-all relative overflow-hidden group"
+                                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                                    className="glass p-6 rounded-3xl hover:border-secondary/40 transition-all space-y-2"
                                 >
-                                    <div className="absolute -left-20 top-0 bottom-0 w-32 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 -translate-x-full group-hover:animate-[shimmer_2s_infinite]" />
-
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h4 className="font-semibold text-lg text-foreground w-[75%]">{achievement.title}</h4>
-                                        <span className="text-xs text-foreground/50">{achievement.date}</span>
+                                    <div className="flex items-start justify-between gap-3">
+                                        <h4 className="font-bold text-base sm:text-lg text-foreground">
+                                            {achievement.title}
+                                        </h4>
+                                        <span className="shrink-0 px-3 py-1 text-xs font-semibold rounded-full bg-secondary/10 text-secondary border border-secondary/20">
+                                            {achievement.badge}
+                                        </span>
                                     </div>
                                     <p className="text-sm text-foreground/70 leading-relaxed">
                                         {achievement.description}
                                     </p>
-                                </motion.div>
+                                </Motion.div>
                             ))}
                         </div>
-                    </motion.div>
-
+                    </div>
                 </div>
             </div>
         </section>
